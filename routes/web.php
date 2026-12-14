@@ -31,4 +31,15 @@ Route::middleware(['auth'])->group(function () {
         return redirect()->route('kendaraan.index', ['view' => 'detail']);
     })->name('kendaraan.show');
 
+
+    // Modul Driver
+    Route::get('/drivers', [DriverController::class, 'index'])->name('drivers.index');
+    Route::post('/drivers', [DriverController::class, 'store'])->name('drivers.store');
+    Route::put('/drivers/{id}', [DriverController::class, 'update'])->name('drivers.update');
+    Route::delete('/drivers/{id}', [DriverController::class, 'destroy'])->name('drivers.destroy');
+
+ }); 
+
+    Route::get('/api/drivers', function () {
+    return response()->json(\App\Models\Driver::all());
 });
