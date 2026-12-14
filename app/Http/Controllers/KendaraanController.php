@@ -2,65 +2,55 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Kendaraan;
 use Illuminate\Http\Request;
 
 class KendaraanController extends Controller
 {
-    // READ: menampilkan daftar kendaraan
     public function index()
     {
-        $kendaraan = Kendaraan::orderBy('id', 'desc')->get();
-
+        $kendaraan = Kendaraan::all();
         return view('kendaraan.index', compact('kendaraan'));
     }
 
-    // CREATE: menampilkan form tambah
-    public function create()
-    {
-        return view('kendaraan.create');
-    }
-
-    // CREATE: menyimpan kendaraan baru
     public function store(Request $request)
     {
-        $data = $request->validate([
-            'nomor_plat' => 'required|string|max:20',
-            'merk' => 'required|string|max:100',
+        $request->validate([
+            'nomor_plat' => 'required|string|max:20|unique:kendaraan,nomor_plat',
+            'merk' => 'required|string|max:50',
             'tahun_pembuatan' => 'required|integer|min:1900|max:2099',
-            'tipe_transmisi' => 'required|in:Manual,Otomatis',
+            'tipe_transmisi' => 'required|string|in:Manual,Otomatis',
         ]);
 
-        Kendaraan::create($data);
+        Kendaraan::create($request->all());
 
         return redirect()->route('kendaraan.index')
-            ->with('success', 'Data kendaraan berhasil ditambahkan.');
+            ->with('success', 'Data kendaraan berhasil ditambahkan!');
     }
 
-    // UPDATE: menampilkan form edit
-    public function edit(Kendaraan $kendaraan)
+    public function update(Request $request, $id)
     {
-        return view('kendaraan.edit', compact('kendaraan'));
-    }
-
-    // UPDATE: menyimpan perubahan
-    public function update(Request $request, Kendaraan $kendaraan)
-    {
-        $data = $request->validate([
-            'nomor_plat' => 'required|string|max:20',
-            'merk' => 'required|string|max:100',
+        $request->validate([
+            'nomor_plat' => 'required|string|max:20|unique:kendaraan,nomor_plat,' . $id,
+            'merk' => 'required|string|max:50',
             'tahun_pembuatan' => 'required|integer|min:1900|max:2099',
-            'tipe_transmisi' => 'required|in:Manual,Otomatis',
+            'tipe_transmisi' => 'required|string|in:Manual,Otomatis',
         ]);
 
-        $kendaraan->update($data);
+        $kendaraan = Kendaraan::findOrFail($id);
+        $kendaraan->update($request->all());
 
         return redirect()->route('kendaraan.index')
-            ->with('success', 'Data kendaraan berhasil diubah.');
+            ->with('success', 'Data kendaraan berhasil diperbarui!');
     }
 
-    // DELETE: menghapus kendaraan
-    public function destroy(Kendaraan $kendaraan)
+    public function destroy($id)
     {
+        if (auth()->user()->role !== 'admin') {
+            abort(403, 'Aksi ditolak. Petugas tidak memiliki hak akses untuk menghapus data.');
+        }
+
+        $kendaraan = Kendaraan::findOrFail($id);
         $kendaraan->delete();
 
         return redirect()->route('kendaraan.index')
