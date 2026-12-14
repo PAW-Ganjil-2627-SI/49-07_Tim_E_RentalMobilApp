@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -10,7 +11,7 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
-// ===== Auth (Alya) =====
+// Auth
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.process');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
@@ -35,7 +36,7 @@ Route::middleware(['auth'])->group(function () {
     // Modul Driver
     Route::resource('drivers', DriverController::class);
 
-    // ===== Paket Sewa / Pemesanan (Zulfa) =====
+    // Modul Pemesanan
     Route::get('/pemesanan', [PemesananController::class, 'index'])->name('pemesanan.index');
     Route::post('/pemesanan', [PemesananController::class, 'store'])->name('pemesanan.store');
     Route::get('/pemesanan/{pemesanan}/edit', [PemesananController::class, 'edit'])->name('pemesanan.edit');
@@ -43,7 +44,12 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/pemesanan/{pemesanan}', [PemesananController::class, 'destroy'])->name('pemesanan.destroy');
 });
 
-// ===== Endpoint API untuk TP (tanpa login) =====
+// API Pemesanan
 Route::get('/api/pemesanan', function () {
     return \App\Models\Pemesanan::all();
+});
+
+// API Driver
+Route::get('/api/drivers', function () {
+    return response()->json(\App\Models\Driver::all());
 });
