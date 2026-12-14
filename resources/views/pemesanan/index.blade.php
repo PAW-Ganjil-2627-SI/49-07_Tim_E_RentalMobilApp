@@ -2,7 +2,7 @@
 
 @section('judul', 'Pemesanan')
 
-@section('konten')
+@section('content')
     <!-- ===== FORM TAMBAH PEMESANAN (CREATE) ===== -->
     <div class="section">
         <h2>Form Pemesanan Rental Mobil</h2>

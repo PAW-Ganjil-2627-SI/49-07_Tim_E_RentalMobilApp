@@ -2,7 +2,7 @@
 
 @section('judul', 'Edit Pemesanan')
 
-@section('konten')
+@section('content')
     <section>
         <h2>Edit Pemesanan</h2>
 

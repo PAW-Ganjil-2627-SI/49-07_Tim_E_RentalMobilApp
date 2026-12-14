@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -39,19 +38,19 @@
 
         /* Tombol garis tiga */
         .menu-button {
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    margin: 0 0 25px 0;
-    padding-left: 5px;
-    color: white;
-    font-size: 23px;
-    cursor: pointer;
-    border-radius: 8px;
-    flex-shrink: 0;
-}
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin: 0 0 25px 0;
+            padding-left: 5px;
+            color: white;
+            font-size: 23px;
+            cursor: pointer;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
 
         .menu-button:hover {
             background: #1a365d;
@@ -205,7 +204,6 @@
             ☰
         </label>
 
-
         <!-- Home -->
         <a href="{{ route('home') }}"
            class="{{ request()->routeIs('home') ? 'active' : '' }}">
@@ -221,13 +219,15 @@
         </a>
 
         <!-- Data Driver -->
-        <a href="#">
+        <a href="{{ route('drivers.index') }}"
+           class="{{ request()->routeIs('drivers.*') ? 'active' : '' }}">
             <span class="menu-icon">♙</span>
             <span class="menu-text">Data Driver</span>
         </a>
 
         <!-- Paket Sewa -->
-        <a href="#">
+        <a href="{{ route('pemesanan.index') }}"
+           class="{{ request()->routeIs('pemesanan.*') ? 'active' : '' }}">
             <span class="menu-icon">▤</span>
             <span class="menu-text">Paket Sewa</span>
         </a>
