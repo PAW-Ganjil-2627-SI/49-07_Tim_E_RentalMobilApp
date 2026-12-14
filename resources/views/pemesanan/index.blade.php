@@ -133,4 +133,5 @@
             </tbody>
         </table>
     </div>
+        @include('pemesanan._script')
 @endsection

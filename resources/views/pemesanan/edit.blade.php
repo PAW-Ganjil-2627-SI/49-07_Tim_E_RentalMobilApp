@@ -58,4 +58,5 @@
 
         <a href="{{ route('pemesanan.index') }}" class="btn-kembali" title="Kembali">←</a>
     </section>
+    @include('pemesanan._script')
 @endsection
