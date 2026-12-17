@@ -221,9 +221,10 @@
         </a>
 
         <!-- Data Driver -->
-        <a href="#">
-            <span class="menu-icon">♙</span>
-            <span class="menu-text">Data Driver</span>
+       <a href="{{ route('drivers.index') }}"
+          class="{{ request()->routeIs('drivers.*') ? 'active' : '' }}">
+           <span class="menu-icon">♙</span>
+           <span class="menu-text">Data Driver</span>
         </a>
 
         <!-- Paket Sewa -->
