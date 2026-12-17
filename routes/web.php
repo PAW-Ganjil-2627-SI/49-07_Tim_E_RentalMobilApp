@@ -7,6 +7,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DriverController;
 use App\Http\Controllers\PemesananController;
 
+
 Route::get('/', function () {
     return redirect()->route('login');
 });
@@ -17,7 +18,7 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.process');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::middleware(['auth'])->group(function () {
-
+Route::resource('drivers', DriverController::class);
     // Halaman Home
     Route::get('/home', function () {
         return view('home');
