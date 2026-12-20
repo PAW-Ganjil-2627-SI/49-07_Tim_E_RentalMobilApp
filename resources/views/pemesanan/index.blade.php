@@ -3,6 +3,18 @@
 @section('judul', 'Pemesanan')
 
 @section('content')
+    <!-- Informasi Pengguna -->
+    <div style="background: #ffffff; padding: 15px 20px; border-radius: 8px; margin-bottom: 20px; overflow: hidden;">
+        <div style="float: left; line-height: 35px; font-size: 15px; color: #1e293b;">
+            Halo, <b>{{ auth()->user()->name }}</b>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <h1>Pengelolaan Pemesanan Rental</h1>
+        <p>Catat pesanan baru, pilih paket rental, dan pantau data pemesanan pelanggan.</p>
+    </header>
     <!-- ===== FORM TAMBAH PEMESANAN (CREATE) ===== -->
     <div class="section">
         <h2>Form Pemesanan Rental Mobil</h2>
