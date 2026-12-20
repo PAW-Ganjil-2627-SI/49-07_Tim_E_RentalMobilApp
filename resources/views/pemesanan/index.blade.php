@@ -15,6 +15,12 @@
         <h1>Pengelolaan Pemesanan Rental</h1>
         <p>Catat pesanan baru, pilih paket rental, dan pantau data pemesanan pelanggan.</p>
     </header>
+        <!-- Tombol ke Data Pemesanan -->
+    <nav>
+        <a href="#data-pemesanan">
+            Lihat Data Pemesanan &rarr;
+        </a>
+    </nav>
     <!-- ===== FORM TAMBAH PEMESANAN (CREATE) ===== -->
     <div class="section">
         <h2>Form Pemesanan Rental Mobil</h2>
@@ -89,7 +95,7 @@
     </div>
 
     <!-- ===== TABEL DATA PEMESANAN (READ, UPDATE, DELETE) ===== -->
-    <div class="section">
+    <div class="section" id="data-pemesanan">
         <h2>Data Pemesanan</h2>
 
         <table>
