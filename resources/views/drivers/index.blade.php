@@ -1,54 +1,3 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profil Driver Profesional</title>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        mono: {
-                            50: '#fafafa',
-                            100: '#f4f4f5',
-                            200: '#e4e4e7',
-                            300: '#d4d4d8',
-                            400: '#a1a1aa',
-                            500: '#71717a',
-                            600: '#52525b',
-                            700: '#3f3f46',
-                            800: '#27272a',
-                            900: '#18181b'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-</head>
-
-<body class="min-h-screen bg-mono-50 text-mono-900">
-    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-
-        {{-- FORM INPUT DRIVER --}}
-        <section class="mb-6 rounded-md border border-mono-200 bg-white p-5 sm:p-6">
-            <div class="mb-5 flex items-center justify-between">
-                <div>
-                    <h1 class="text-lg font-bold tracking-wide">
-                        FORM INPUT DRIVER
-                    </h1>
-                    <p class="mt-1 text-sm text-mono-500">
-                        Tambahkan data dan informasi pengemudi.
-                    </p>
-                </div>
-                <span class="text-xs text-mono-500">RENTAL MOBIL</span>
-            </div>
-
-            @if (session('success'))
-                <div class="mb-4 rounded border border-mono-300 bg-mono-100 px-4 py-3 text-sm">
 @extends('layouts.app')
 
 @section('content')
@@ -236,6 +185,11 @@
             border: 1px solid #f5d5d5;
         }
 
+        .alert-error ul {
+            margin: 8px 0 0;
+            padding-left: 18px;
+        }
+
         .table-toolbar {
             display: flex;
             justify-content: space-between;
@@ -390,15 +344,20 @@
             }
         }
     </style>
-</head>
 
-<body>
     <main class="driver-page">
 
         <header class="driver-header">
             <h1>Profil Driver</h1>
             <p>Manajemen data dan informasi pengemudi rental mobil.</p>
         </header>
+
+        <!-- Tombol ke Daftar Driver -->
+        <nav>
+            <a href="#daftar-driver">
+                Lihat Daftar Driver &rarr;
+            </a>
+        </nav>
 
         {{-- FORM INPUT DRIVER --}}
         <section class="driver-section">
@@ -415,9 +374,9 @@
             @endif
 
             @if ($errors->any())
-                <div class="mb-4 rounded border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
-                    <p class="font-semibold">Periksa kembali data yang kamu masukkan:</p>
-                    <ul class="mt-2 list-inside list-disc">
+                <div class="alert alert-error">
+                    <strong>Periksa kembali data yang kamu masukkan:</strong>
+                    <ul>
                         @foreach ($errors->all() as $error)
                             <li>{{ $error }}</li>
                         @endforeach
@@ -483,12 +442,7 @@
 
                     <div class="form-group">
                         <label for="status">Status Keaktifan *</label>
-                        <select
-                            id="status"
-                            name="status"
-                            class="form-control"
-                            required
-                        >
+                        <select id="status" name="status" class="form-control" required>
                             <option value="Aktif" @selected(old('status') === 'Aktif')>
                                 Aktif (Tersedia)
                             </option>
@@ -508,46 +462,24 @@
                             name="catatan"
                             rows="2"
                             placeholder="Contoh: Menguasai rute Jawa-Bali"
-                            class="w-full resize-y rounded border border-mono-300 px-3 py-2.5 text-sm outline-none focus:border-mono-900"
+                            class="form-control"
                         >{{ old('catatan') }}</textarea>
                     </div>
                 </div>
 
-                <div class="mt-5 flex flex-wrap gap-2">
-                    <button
-                        type="submit"
-                        class="flex-1 rounded bg-mono-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-mono-700"
-                    >
-                        Simpan Data
-                    </button>
-                    <button
-                        type="reset"
-                        class="rounded border border-mono-300 px-5 py-2.5 text-sm hover:bg-mono-100"
-                    >
-                        Reset
-                    </button>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Simpan Data</button>
+                    <button type="reset" class="btn btn-secondary">Reset</button>
                 </div>
             </form>
         </section>
 
         {{-- DAFTAR DRIVER --}}
-        <section class="rounded-md border border-mono-200 bg-white p-5 sm:p-6">
-            <div class="mb-5 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-                <div>
-                    <h2 class="text-lg font-bold tracking-wide">
-                        DAFTAR DRIVER &amp; PENGEMUDI
-                    </h2>
-                    <p class="mt-1 text-sm text-mono-500">
-                        Kelola status keaktifan, kontak, dan nomor SIM driver.
-                    </p>
-                </div>
-
-                <div class="flex flex-col gap-2 sm:flex-row">
-        <section class="driver-section">
+        <section class="driver-section" id="daftar-driver">
 
             <div class="table-toolbar">
                 <div class="section-heading" style="margin-bottom: 0;">
-                    <h2>Daftar Driver & Pengemudi</h2>
+                    <h2>Daftar Driver &amp; Pengemudi</h2>
                     <p>Kelola status keaktifan, kontak, dan nomor SIM driver.</p>
                 </div>
 
@@ -574,11 +506,10 @@
 
             <div class="table-wrapper">
                 <table class="driver-table">
-
                     <thead>
                         <tr>
                             <th>No</th>
-                            <th>Nama & Profil</th>
+                            <th>Nama &amp; Profil</th>
                             <th>Nomor SIM / Exp</th>
                             <th>Kontak</th>
                             <th>Status</th>
@@ -589,47 +520,40 @@
                     <tbody id="driverTable">
                         @forelse ($drivers as $driver)
                             <tr
-                                class="driver-row border-b border-mono-200 align-top hover:bg-mono-50"
+                                class="driver-row"
                                 data-search="{{ strtolower($driver->nama . ' ' . $driver->nomor_sim . ' ' . $driver->kontak . ' ' . $driver->catatan) }}"
                                 data-status="{{ strtolower($driver->status) }}"
                             >
-                                <td class="row-number px-3 py-4 text-mono-500">
-                                    {{ $loop->iteration }}
-                                </td>
+                                <td class="row-number">{{ $loop->iteration }}</td>
 
-                                <td class="px-3 py-4">
-                                    <p class="font-semibold">{{ $driver->nama }}</p>
-                                    <p class="mt-1 max-w-xs text-xs leading-5 text-mono-500">
+                                <td>
+                                    <span class="driver-name">{{ $driver->nama }}</span>
+                                    <span class="driver-note">
                                         {{ $driver->catatan ?: 'Belum ada catatan profil.' }}
-                                    </p>
-                                </td>
-
-                                <td class="px-3 py-4">
-                                    <p>{{ $driver->nomor_sim }}</p>
-                                    <p class="mt-1 text-xs text-mono-500">
-                                        Exp:
-                                        {{ $driver->exp_sim ? \Carbon\Carbon::parse($driver->exp_sim)->format('Y-m-d') : '-' }}
-                                    </p>
-                                </td>
-
-                                <td class="px-3 py-4">{{ $driver->kontak }}</td>
-
-                                <td class="px-3 py-4">
-                                    <span class="inline-block rounded border border-mono-300 bg-mono-100 px-2.5 py-1 text-xs font-medium">
-                                        {{ $driver->status }}
                                     </span>
                                 </td>
 
-                                <td class="px-3 py-4">
-                                    <div class="flex items-center justify-center gap-2">
-                                        <a
-                                            href="{{ route('drivers.edit', $driver->id) }}"
-                                            class="rounded border border-mono-300 px-3 py-1.5 text-xs hover:bg-mono-100"
-                                        >
+                                <td>
+                                    {{ $driver->nomor_sim }}
+                                    <span class="muted-text">
+                                        Exp:
+                                        {{ $driver->exp_sim ? \Carbon\Carbon::parse($driver->exp_sim)->format('Y-m-d') : '-' }}
+                                    </span>
+                                </td>
+
+                                <td>{{ $driver->kontak }}</td>
+
+                                <td>
+                                    <span class="status-badge">{{ $driver->status }}</span>
+                                </td>
+
+                                <td>
+                                    <div class="action-buttons">
+                                        <a href="{{ route('drivers.edit', $driver->id) }}" class="btn btn-edit">
                                             Edit
                                         </a>
 
-                                        @if(auth()->check() && auth()->user()->role === 'admin')
+                                        @if (auth()->check() && auth()->user()->role === 'admin')
                                             <form
                                                 action="{{ route('drivers.destroy', $driver->id) }}"
                                                 method="POST"
@@ -637,40 +561,24 @@
                                             >
                                                 @csrf
                                                 @method('DELETE')
-
-                                                <button
-                                                    type="submit"
-                                                    class="btn btn-delete"
-                                                >
-                                                    Hapus
-                                                </button>
+                                                <button type="submit" class="btn btn-delete">Hapus</button>
                                             </form>
                                         @endif
-
                                     </div>
                                 </td>
-
                             </tr>
-
                         @empty
-
                             <tr>
-                                <td colspan="6" class="empty-state">
-                                    Belum ada data driver.
-                                </td>
+                                <td colspan="6" class="empty-state">Belum ada data driver.</td>
                             </tr>
-
                         @endforelse
                     </tbody>
-
                 </table>
 
-                <p id="noResults" class="no-results hidden">
-                    Driver tidak ditemukan.
-                </p>
+                <p id="noResults" class="no-results hidden">Driver tidak ditemukan.</p>
             </div>
 
-            <div class="mt-5 border-t border-mono-200 pt-4 text-xs text-mono-500">
+            <div class="driver-footer">
                 Rental Mobil — Pengelolaan Driver
             </div>
         </section>
@@ -692,9 +600,7 @@
                 const searchText = row.dataset.search || '';
                 const status = row.dataset.status || '';
 
-                const matchesSearch = searchText.includes(keyword);
-                const matchesStatus = !selectedStatus || status === selectedStatus;
-                const visible = matchesSearch && matchesStatus;
+                const visible = searchText.includes(keyword) && (!selectedStatus || status === selectedStatus);
 
                 row.classList.toggle('hidden', !visible);
 
@@ -711,6 +617,5 @@
         searchInput.addEventListener('input', filterDrivers);
         statusFilter.addEventListener('change', filterDrivers);
     </script>
-</body>
-</html>
 
+@endsection

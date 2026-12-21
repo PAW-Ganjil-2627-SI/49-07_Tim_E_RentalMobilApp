@@ -12,13 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('kendaraan', function (Blueprint $table) {
-        $table->id();
-        $table->string('merk');
-        $table->string('nopol')->unique();
-        $table->string('jenis');
-        $table->integer('tarif');
-        $table->string('status')->default('tersedia');
-        $table->timestamps();
+            $table->id();
+            $table->string('nomor_plat', 20)->unique();
+            $table->string('merk', 50);
+            $table->integer('tahun_pembuatan');
+            $table->string('tipe_transmisi');
+            $table->timestamps();
         });
     }
 
@@ -27,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('kendaraans');
+        Schema::dropIfExists('kendaraan');
     }
 };
